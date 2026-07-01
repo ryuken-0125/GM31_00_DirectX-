@@ -2,7 +2,9 @@
 #include <list> 
 #include <vector>
 
-class GameObject;// ‘O•ûéŒ¾
+//class GameObject;// ‘O•ûéŒ¾
+
+#include "gameObject.h"	
 
 class Manager
 {
