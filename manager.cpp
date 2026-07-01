@@ -10,9 +10,11 @@
 #include "tree.h"
 #include "explosion.h"
 #include "sky.h"
+#include "Scene.h"
 
 std::list<GameObject*>Manager::m_GameObjects;// staticメンバ変数はCPPファイルで定義する必要がある
 
+/*
 void Manager::Init()
 {
 	Renderer::Init();
@@ -36,6 +38,16 @@ void Manager::Init()
 
 	AddGameObject<Polygon2D>();
 }
+*/
+
+void Manager::Init()
+{
+	Renderer::Init();
+
+	SceneManager::Init(SceneType::TITLE);
+}
+
+
 
 void Manager::Uninit()
 {
@@ -48,6 +60,7 @@ void Manager::Uninit()
 	Renderer::Uninit();
 }
 
+/*
 void Manager::Update()
 {
 	for (GameObject* gameObject : m_GameObjects)
@@ -60,6 +73,22 @@ void Manager::Update()
 	{
 		return object->Destroy();
 	});
+}
+*/
+
+void Manager::Update()
+{
+	// シーンの更新（シーン切り替えやタイマーの進行を行う）
+	SceneManager::Update();
+
+	// 既存のオブジェクト更新処理
+	for (GameObject* gameObject : m_GameObjects)
+	{
+		gameObject->Update();
+	}
+	m_GameObjects.remove_if([](GameObject* object) {
+		return object->Destroy();
+		});
 }
 
 void Manager::Draw()
@@ -76,4 +105,15 @@ void Manager::Draw()
 	}
 
 	Renderer::End();
+}
+
+
+void Manager::Clear()
+{
+	for (GameObject* gameObject : m_GameObjects)
+	{
+		gameObject->Uninit();
+		delete gameObject;
+	}
+	m_GameObjects.clear();
 }

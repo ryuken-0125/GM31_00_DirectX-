@@ -1,4 +1,6 @@
 #pragma once
+#include <list> 
+#include <vector>
 
 class GameObject;// 前方宣言
 
@@ -12,6 +14,7 @@ public:
 	static void Uninit();
 	static void Update();
 	static void Draw();
+	static void Clear();
 
 	template<typename T>// テンプレート関数
 	static T* AddGameObject()
