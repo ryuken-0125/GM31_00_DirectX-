@@ -1,6 +1,7 @@
 #include "result.h"
 #include "manager.h"
 #include "polygon2D.h"
+#include "keyboard.h"
 
 ResultScene::ResultScene() : m_Timer(0)
 {
@@ -27,7 +28,7 @@ void ResultScene::Update()
     m_Timer++;
 
     // 3秒（180フレーム）でタイトルに戻る
-    if (m_Timer >= 180)
+    if (m_Timer >= 180 || Keyboard_IsKeyDownTrigger(KK_ENTER))
     {
         SceneManager::ChangeScene(SceneType::TITLE);
     }
